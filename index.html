@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhinaya Valaboju — iOS Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f7f6f3;
+    --bg3: #f0efe9;
+    --text: #1a1916;
+    --text2: #5a5955;
+    --text3: #9a9893;
+    --border: rgba(30,28,24,0.12);
+    --border2: rgba(30,28,24,0.22);
+    --accent: #185FA5;
+    --accent-bg: #E6F1FB;
+    --accent-text: #0C447C;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131210;
+      --bg2: #1c1b18;
+      --bg3: #242320;
+      --text: #e8e6df;
+      --text2: #9a9890;
+      --text3: #5a5955;
+      --border: rgba(255,255,255,0.1);
+      --border2: rgba(255,255,255,0.18);
+      --accent: #378ADD;
+      --accent-bg: #0c2540;
+      --accent-text: #85B7EB;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout */
+  .container { max-width: 780px; margin: 0 auto; padding: 0 2rem; }
+
+  /* Nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 0.5px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 0;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.3px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--text2);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* Sections */
+  section { padding: 4rem 0; border-bottom: 0.5px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  /* Hero */
+  #about { padding-top: 5rem; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 96px;
+    gap: 2.5rem;
+    align-items: start;
+    margin-bottom: 3rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 0.85rem;
+    font-weight: 400;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    margin-bottom: 1.1rem;
+  }
+
+  h1 em { font-style: italic; color: var(--text2); }
+
+  .hero-bio {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 1.75rem;
+    font-weight: 300;
+  }
+
+  .hero-ctas { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    padding: 9px 18px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    cursor: pointer;
+    background: none;
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .btn:hover { background: var(--bg2); }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: #0C447C; border-color: #0C447C; color: #fff; }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--text2);
+    flex-shrink: 0;
+    letter-spacing: -1px;
+  }
+
+  /* Stats */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+
+  .stat {
+    background: var(--bg);
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label { font-size: 11px; color: var(--text3); }
+
+  /* About card */
+  .about-card {
+    background: var(--bg2);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.75rem;
+  }
+
+  .about-card p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .about-card p + p { margin-top: 0.85rem; }
+
+  /* Experience */
+  .exp-list { display: flex; flex-direction: column; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-meta { padding-top: 2px; }
+
+  .exp-period {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 3px;
+    line-height: 1.4;
+  }
+
+  .exp-location { font-size: 11px; color: var(--text3); }
+
+  .exp-role { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+
+  .exp-company {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 10px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .exp-bullets li {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.55;
+    padding-left: 14px;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .exp-bullets li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--text3);
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+    color: var(--text2);
+  }
+
+  .tag-accent {
+    background: var(--accent-bg);
+    color: var(--accent-text);
+    border-color: transparent;
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .skill-group {
+    background: var(--bg2);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+  }
+
+  .skill-group-title {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .skill-pill {
+    font-size: 11px;
+    padding: 3px 9px;
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+    color: var(--text2);
+    background: var(--bg);
+  }
+
+  /* Education */
+  .edu-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .edu-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .edu-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--border2);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .edu-degree { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .edu-school { font-size: 13px; color: var(--text2); }
+
+  /* Contact */
+  .contact-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 8px 14px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--border2);
+    color: var(--text);
+    background: var(--bg2);
+  }
+
+  .contact-link svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Footer */
+  footer {
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text3);
+    border-top: 0.5px solid var(--border);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.05s; }
+  .fade-up:nth-child(2) { animation-delay: 0.12s; }
+  .fade-up:nth-child(3) { animation-delay: 0.19s; }
+  .fade-up:nth-child(4) { animation-delay: 0.26s; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    h1 { font-size: 36px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .avatar { display: none; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .exp-item { grid-template-columns: 1fr; gap: 4px; }
+    .exp-meta { display: flex; gap: 8px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#about">AV</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- About / Hero -->
+  <section id="about">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-eyebrow fade-up">Senior iOS Developer · Irving, TX</p>
+          <h1 class="fade-up">Abhinaya<br><em>Valaboju</em></h1>
+          <p class="hero-bio fade-up">7+ years crafting enterprise-grade iOS apps across healthcare, retail, and consumer platforms. I build with Swift &amp; SwiftUI, care deeply about architecture, and ship apps that scale.</p>
+          <div class="hero-ctas fade-up">
+            <a href="mailto:valabojuabhinay@gmail.com" class="btn btn-primary">Get in touch</a>
+            <a href="#experience" class="btn">View experience</a>
+          </div>
+        </div>
+        <div class="avatar fade-up">AV</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><div class="stat-num">7+</div><div class="stat-label">years iOS</div></div>
+        <div class="stat"><div class="stat-num">4</div><div class="stat-label">companies</div></div>
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">apps shipped</div></div>
+        <div class="stat"><div class="stat-num">3</div><div class="stat-label">industries</div></div>
+      </div>
+
+      <div class="about-card">
+        <p>Senior iOS Developer with 7+ years of experience across healthcare, retail, and consumer-facing platforms. Specialised in Swift, SwiftUI, and UIKit with a strong focus on scalable architecture — MVVM, VIPER, Clean Architecture — and production-grade code quality.</p>
+        <p>Currently at 7-Eleven in Irving, TX building the 7NOW delivery app. Previously delivered healthcare platforms at EHNOTE Softlab, LifeCykul, and Sambav EHR — including EHR systems, wellness apps, and hospital management tools serving patients and clinicians across India and the US.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <p class="section-label">Experience</p>
+      <div class="exp-list">
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-period">Jul 2023 – Present</div>
+            <div class="exp-location">Irving, TX</div>
+          </div>
+          <div>
+            <div class="exp-role">Senior iOS Developer</div>
+            <div class="exp-company">7-Eleven · 7NOW Delivery App</div>
+            <ul class="exp-bullets">
+              <li>Built iOS Widgets and Live Activities using WidgetKit &amp; ActivityKit for real-time delivery tracking</li>
+              <li>Engineered SwiftUI components with MVVM, POP, and dependency injection for scalable retail workflows</li>
+              <li>Integrated GraphQL &amp; RESTful APIs for personalized content delivery and real-time sync</li>
+              <li>Implemented reactive programming with Combine, GCD, and Swift Concurrency for background processing</li>
+              <li>Enhanced WCAG accessibility compliance across SwiftUI-based interfaces</li>
+              <li>Automated CI/CD via Jenkins &amp; Fastlane; maintained XCTest and XCUITest suites</li>
+            </ul>
+            <div class="tags">
+              <span class="tag tag-accent">Swift</span>
+              <span class="tag tag-accent">SwiftUI</span>
+              <span class="tag tag-accent">WidgetKit</span>
+              <span class="tag">UIKit</span>
+              <span class="tag">Combine</span>
+              <span class="tag">GraphQL</span>
+              <span class="tag">ActivityKit</span>
+              <span class="tag">MVVM</span>
+              <span class="tag">Jenkins</span>
+              <span class="tag">Fastlane</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-period">Mar 2021 – Aug 2023</div>
+            <div class="exp-location">India</div>
+          </div>
+          <div>
+            <div class="exp-role">Senior iOS Developer</div>
+            <div class="exp-company">EHNOTE Softlab · EHNOTE DOC, EHNOTE Care, Maxivision</div>
+            <ul class="exp-bullets">
+              <li>Developed and maintained 3 healthcare iOS apps using Swift, SwiftUI, and UIKit</li>
+              <li>Built offline-first capabilities using CoreData &amp; Realm for reliable healthcare data persistence</li>
+              <li>Integrated Firebase Analytics, Crash Reporting, Remote Config, and Google Maps SDK</li>
+              <li>Managed App Store releases, CI/CD via GitHub Actions &amp; Jenkins, and TestFlight workflows</li>
+            </ul>
+            <div class="tags">
+              <span class="tag tag-accent">Swift</span>
+              <span class="tag tag-accent">SwiftUI</span>
+              <span class="tag">CoreData</span>
+              <span class="tag">Realm</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Alamofire</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-period">Oct 2019 – Mar 2021</div>
+            <div class="exp-location">India</div>
+          </div>
+          <div>
+            <div class="exp-role">iOS Developer</div>
+            <div class="exp-company">LifeCykul · LifeCykul &amp; Chaukabara</div>
+            <ul class="exp-bullets">
+              <li>Developed health tracking UIs with UIKit and SwiftUI for real-time data presentation</li>
+              <li>Integrated Combine for reactive event handling, form validations, and UI state management</li>
+              <li>Implemented offline persistence via Realm &amp; UserDefaults with remote service sync</li>
+              <li>Configured CI/CD with Fastlane &amp; Jenkins; managed Firebase Analytics and push notifications</li>
+            </ul>
+            <div class="tags">
+              <span class="tag tag-accent">Swift</span>
+              <span class="tag">SwiftUI</span>
+              <span class="tag">Combine</span>
+              <span class="tag">Realm</span>
+              <span class="tag">Fastlane</span>
+              <span class="tag">Firebase</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-period">Jun 2017 – Oct 2019</div>
+            <div class="exp-location">India</div>
+          </div>
+          <div>
+            <div class="exp-role">iOS Developer</div>
+            <div class="exp-company">Sambav EHR · Health Wallet, Sambav Dr., Just Engage &amp; more</div>
+            <ul class="exp-bullets">
+              <li>Built EHR management apps with UIKit, Auto Layout, and MVC/MVVM patterns</li>
+              <li>Applied RxSwift for reactive UI across patient search and appointment scheduling</li>
+              <li>Optimised local healthcare data using CoreData with improved fetch performance</li>
+              <li>Enhanced accessibility with VoiceOver, Dynamic Type, and Keychain Services</li>
+            </ul>
+            <div class="tags">
+              <span class="tag tag-accent">Swift</span>
+              <span class="tag">UIKit</span>
+              <span class="tag">RxSwift</span>
+              <span class="tag">CoreData</span>
+              <span class="tag">Alamofire</span>
+              <span class="tag">Xcode Cloud</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-label">Skills &amp; tools</p>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-group-title">Languages</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Swift</span>
+            <span class="skill-pill">Objective-C</span>
+            <span class="skill-pill">JavaScript</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">UI frameworks</div>
+          <div class="skill-pills">
+            <span class="skill-pill">SwiftUI</span>
+            <span class="skill-pill">UIKit</span>
+            <span class="skill-pill">WidgetKit</span>
+            <span class="skill-pill">WatchKit</span>
+            <span class="skill-pill">React Native</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Architecture</div>
+          <div class="skill-pills">
+            <span class="skill-pill">MVVM</span>
+            <span class="skill-pill">VIPER</span>
+            <span class="skill-pill">MVC</span>
+            <span class="skill-pill">Clean Architecture</span>
+            <span class="skill-pill">POP</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Reactive &amp; async</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Combine</span>
+            <span class="skill-pill">RxSwift</span>
+            <span class="skill-pill">Swift Concurrency</span>
+            <span class="skill-pill">GCD</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Networking &amp; data</div>
+          <div class="skill-pills">
+            <span class="skill-pill">RESTful APIs</span>
+            <span class="skill-pill">GraphQL</span>
+            <span class="skill-pill">Alamofire</span>
+            <span class="skill-pill">CoreData</span>
+            <span class="skill-pill">Realm</span>
+            <span class="skill-pill">SQLite</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">CI/CD &amp; testing</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Jenkins</span>
+            <span class="skill-pill">Fastlane</span>
+            <span class="skill-pill">GitHub Actions</span>
+            <span class="skill-pill">Xcode Cloud</span>
+            <span class="skill-pill">XCTest</span>
+            <span class="skill-pill">XCUITest</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Analytics &amp; monitoring</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Firebase</span>
+            <span class="skill-pill">Crashlytics</span>
+            <span class="skill-pill">Mixpanel</span>
+            <span class="skill-pill">NewRelic</span>
+            <span class="skill-pill">Instruments</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Cloud &amp; notifications</div>
+          <div class="skill-pills">
+            <span class="skill-pill">AWS CloudWatch</span>
+            <span class="skill-pill">Azure</span>
+            <span class="skill-pill">APNs</span>
+            <span class="skill-pill">BLE</span>
+            <span class="skill-pill">Core Location</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <p class="section-label">Education</p>
+      <div class="edu-list">
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div>
+            <div class="edu-degree">M.S. Management Information Systems</div>
+            <div class="edu-school">Central Michigan University</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div>
+            <div class="edu-degree">B.Tech, Computer Science</div>
+            <div class="edu-school">TKR College of Engineering and Technology</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label">Contact</p>
+      <div class="contact-row">
+        <a class="contact-link" href="mailto:valabojuabhinay@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          valabojuabhinay@gmail.com
+        </a>
+        <a class="contact-link" href="tel:9898542688">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 9.8 19.79 19.79 0 0 1 1 1.22 2 2 0 0 1 3 0h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 7.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 14l.04 2.92z"/></svg>
+          989-854-2688
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/abhinayavalaboju" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a class="contact-link" href="https://github.com/abhinayavalaboju" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Abhinaya Chary Valaboju · Senior iOS Developer · Irving, TX</p>
+  </div>
+</footer>
+
+</body>
+</html>
